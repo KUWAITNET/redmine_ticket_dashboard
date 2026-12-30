@@ -1,0 +1,310 @@
+<% content_for :header_tags do %>
+
+  <%= stylesheet_link_tag(
+        'ticket_dashboard',
+        :plugin => 'ticket_dashboard'
+      ) %>
+
+<% end %>
+
+
+<div class="ticket-dashboard">
+
+
+  <!-- HEADER -->
+
+  <div class="ticket-dashboard-header">
+
+    <div>
+
+      <h2>
+        <span class="ticket-dashboard-header-icon">
+          🎫
+        </span>
+
+        <%= l(:label_ticket_dashboard) %>
+      </h2>
+
+      <p class="ticket-dashboard-subtitle">
+        <%= l(:label_ticket_dashboard_description) %>
+      </p>
+
+    </div>
+
+
+    <div class="ticket-dashboard-live">
+
+      <span class="ticket-dashboard-live-dot"></span>
+
+      <%= l(:label_live) %>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- MAIN TICKET CARDS -->
+
+  <div class="ticket-dashboard-grid">
+
+
+    <!-- TOTAL -->
+
+    <%= link_to(
+          issues_path,
+          :class => 'ticket-dashboard-card ticket-dashboard-total'
+        ) do %>
+
+      <div class="ticket-dashboard-card-top">
+
+        <div class="ticket-dashboard-icon">
+          🎫
+        </div>
+
+        <div class="ticket-dashboard-arrow">
+          →
+        </div>
+
+      </div>
+
+
+      <div class="ticket-dashboard-label">
+
+        <%= l(:label_total_tickets) %>
+
+      </div>
+
+
+      <div class="ticket-dashboard-number">
+
+        <%= @ticket_total %>
+
+      </div>
+
+
+      <div class="ticket-dashboard-footer">
+
+        <%= l(:label_view_all_tickets) %>
+
+      </div>
+
+    <% end %>
+
+
+
+    <!-- OPEN -->
+
+    <%= link_to(
+          issues_path(
+            :set_filter => 1,
+            :status_id => 'o'
+          ),
+          :class => 'ticket-dashboard-card ticket-dashboard-open'
+        ) do %>
+
+      <div class="ticket-dashboard-card-top">
+
+        <div class="ticket-dashboard-icon">
+          🟢
+        </div>
+
+        <div class="ticket-dashboard-arrow">
+          →
+        </div>
+
+      </div>
+
+
+      <div class="ticket-dashboard-label">
+
+        <%= l(:label_open_tickets) %>
+
+      </div>
+
+
+      <div class="ticket-dashboard-number">
+
+        <%= @ticket_open %>
+
+      </div>
+
+
+      <div class="ticket-dashboard-percentage">
+
+        <%= @ticket_open_percentage %>%
+
+      </div>
+
+
+      <div class="ticket-dashboard-footer">
+
+        <%= l(:label_view_open_tickets) %>
+
+      </div>
+
+    <% end %>
+
+
+
+    <!-- IN PROGRESS -->
+
+    <%= link_to(
+          issues_path(
+            :set_filter => 1,
+            :status_id => (
+              IssueStatus
+                .find_by(
+                  :name => 'In Progress',
+                  :is_closed => false
+                )&.id
+            )
+          ),
+          :class => 'ticket-dashboard-card ticket-dashboard-progress'
+        ) do %>
+
+      <div class="ticket-dashboard-card-top">
+
+        <div class="ticket-dashboard-icon">
+          🔵
+        </div>
+
+        <div class="ticket-dashboard-arrow">
+          →
+        </div>
+
+      </div>
+
+
+      <div class="ticket-dashboard-label">
+
+        <%= l(:label_in_progress_tickets) %>
+
+      </div>
+
+
+      <div class="ticket-dashboard-number">
+
+        <%= @ticket_in_progress %>
+
+      </div>
+
+
+      <div class="ticket-dashboard-footer">
+
+        <%= l(:label_view_in_progress) %>
+
+      </div>
+
+    <% end %>
+
+
+
+    <!-- CLOSED -->
+
+    <%= link_to(
+          issues_path(
+            :set_filter => 1,
+            :status_id => 'c'
+          ),
+          :class => 'ticket-dashboard-card ticket-dashboard-closed'
+        ) do %>
+
+      <div class="ticket-dashboard-card-top">
+
+        <div class="ticket-dashboard-icon">
+          🔴
+        </div>
+
+        <div class="ticket-dashboard-arrow">
+          →
+        </div>
+
+      </div>
+
+
+      <div class="ticket-dashboard-label">
+
+        <%= l(:label_closed_tickets) %>
+
+      </div>
+
+
+      <div class="ticket-dashboard-number">
+
+        <%= @ticket_closed %>
+
+      </div>
+
+
+      <div class="ticket-dashboard-percentage">
+
+        <%= @ticket_closed_percentage %>%
+
+      </div>
+
+
+      <div class="ticket-dashboard-footer">
+
+        <%= l(:label_view_closed_tickets) %>
+
+      </div>
+
+    <% end %>
+
+
+  </div>
+
+
+
+  <!-- INFORMATION -->
+
+  <div class="ticket-dashboard-info">
+
+
+    <div class="ticket-dashboard-info-card">
+
+      <div class="ticket-dashboard-info-icon">
+        📊
+      </div>
+
+      <div>
+
+        <strong>
+          <%= l(:label_ticket_summary) %>
+        </strong>
+
+        <p>
+          <%= l(:label_ticket_summary_description) %>
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="ticket-dashboard-info-card">
+
+      <div class="ticket-dashboard-info-icon">
+        🖱️
+      </div>
+
+      <div>
+
+        <strong>
+          <%= l(:label_click_cards) %>
+        </strong>
+
+        <p>
+          <%= l(:label_click_cards_description) %>
+        </p>
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+
+</div>
