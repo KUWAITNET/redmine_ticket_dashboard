@@ -1,33 +1,11 @@
 en:
-
+  permission_view_ticket_dashboard: "View ticket dashboard"
   label_ticket_dashboard: "Ticket Dashboard"
-
-  label_ticket_dashboard_description: "Redmine ticket statistics and monitoring"
-
-  label_live: "LIVE"
-
-  label_total_tickets: "Total Tickets"
-
-  label_open_tickets: "Open"
-
-  label_in_progress_tickets: "In Progress"
-
-  label_closed_tickets: "Closed"
-
-  label_view_all_tickets: "View All Tickets"
-
-  label_view_open_tickets: "View Open Tickets"
-
-  label_view_in_progress: "View In Progress"
-
-  label_view_closed_tickets: "View Closed Tickets"
-
-  label_ticket_summary: "Ticket Summary"
-
-  label_ticket_summary_description: "Overview of the current ticket status across Redmine."
-
-  label_click_cards: "Interactive Dashboard"
-
-  label_click_cards_description: "Click any card to open the corresponding Redmine issue list."
-
-  permission_view_ticket_dashboard: "View Ticket Dashboard"
+  ticket_dashboard_description: "Tickets you can see across projects. Select a count to open the issue list."
+  ticket_dashboard_total: "All tickets"
+  ticket_dashboard_open: "Open"
+  ticket_dashboard_progress: "In progress"
+  ticket_dashboard_closed: "Closed"
+  ticket_dashboard_progress_status: "In-progress status"
+  ticket_dashboard_automatic_status: "Use the default In Progress name"
+  ticket_dashboard_missing_status: "No matching open status. An administrator can select one in the Ticket Dashboard plugin settings."

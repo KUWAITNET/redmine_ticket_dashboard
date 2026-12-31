@@ -1,0 +1,18 @@
+name: Redmine compatibility
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        redmine: ['6.1', '7.0']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test/run.sh "${{ matrix.redmine }}"
+        env:
+          CONTAINER_CLI: docker

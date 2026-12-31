@@ -1,0 +1,7 @@
+<p>
+  <%= label_tag 'settings_progress_status_id', l(:ticket_dashboard_progress_status) %>
+  <%= select_tag 'settings[progress_status_id]',
+                 options_from_collection_for_select(IssueStatus.where(is_closed: false).sorted,
+                                                    :id, :name, settings['progress_status_id'].to_i),
+                 include_blank: l(:ticket_dashboard_automatic_status) %>
+</p>
